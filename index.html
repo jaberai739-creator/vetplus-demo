@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VetPlus Veteriner Kliniği · Serdivan / Sakarya (Tasarım Taslağı)</title>
+<meta name="description" content="Serdivan'da muayene, cerrahi, laboratuvar, röntgen, ultrason ve yoğun bakım hizmetleri. Tasarım taslağı.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --brand:#014256; --brand-2:#0a6b85; --accent:#f2a33a; --ink:#16252c; --muted:#5b6b72;
+    --bg:#f6fafb; --card:#fff; --line:#e3ecef; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Demo notice: this page is a proposal, not the clinic's official site */
+  .demo{background:var(--accent);color:#3a2500;font-size:14px;text-align:center;padding:8px 12px;font-weight:600}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--brand);text-decoration:none}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:22px;font-size:15px}
+  .links a{text-decoration:none;color:var(--muted);font-weight:500}
+  .links a:hover{color:var(--brand)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(1,66,86,.18)}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-wa{background:#1fa855;color:#fff}
+  .btn-ghost{border-color:#fff;color:#fff}
+  .btn-sm{padding:9px 16px;font-size:14px}
+
+  .hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .eyebrow{display:inline-block;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
+  .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:18px 0 16px}
+  .hero p{font-size:18px;opacity:.9;max-width:34em;margin:0 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-art{position:relative;aspect-ratio:1;max-width:400px;justify-self:center;width:100%}
+  .hero-art .blob{position:absolute;inset:0;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;background:rgba(255,255,255,.12)}
+  .hero-art svg{position:absolute;inset:14%;width:72%;height:72%}
+
+  .facts{margin-top:-36px;position:relative}
+  .facts .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fact{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 10px 30px rgba(1,66,86,.08);display:flex;gap:14px;align-items:flex-start}
+  .ico{flex:none;width:44px;height:44px;border-radius:12px;background:#e6f2f5;color:var(--brand);display:grid;place-items:center}
+  .fact b{display:block;font-size:15px}
+  .fact span,.fact a{font-size:14px;color:var(--muted);text-decoration:none}
+
+  section{padding:80px 0}
+  .head{max-width:640px;margin:0 0 40px}
+  .head small{color:var(--brand-2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+  .head h2{font-size:clamp(26px,3.5vw,36px);margin:6px 0 10px;line-height:1.2}
+  .head p{color:var(--muted);margin:0}
+
+  .services{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:border-color .15s,transform .15s}
+  .svc:hover{border-color:var(--brand-2);transform:translateY(-2px)}
+  .svc h3{margin:14px 0 6px;font-size:17px}
+  .svc p{margin:0;color:var(--muted);font-size:14px}
+
+  .about{background:var(--card)}
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .stat{background:var(--bg);border-radius:var(--radius);padding:24px}
+  .stat b{display:block;font-size:30px;color:var(--brand)}
+  .stat span{color:var(--muted);font-size:14px}
+  .checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+  .checks li{display:flex;gap:10px;align-items:flex-start}
+  .checks li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:#e6f2f5;color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:800}
+
+  .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+  .vet{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;gap:16px;align-items:center}
+  .avatar{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+  .vet b{display:block}
+  .vet span{color:var(--muted);font-size:14px}
+
+  .articles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .art{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+  .art .band{height:8px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+  .art div{padding:20px}
+  .art h3{font-size:16px;margin:0 0 8px}
+  .art p{color:var(--muted);font-size:14px;margin:0}
+
+  .booking{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);color:#fff;border-radius:24px;padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+  .booking h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px)}
+  .booking p{margin:0;opacity:.9}
+  .booking .cta{justify-content:flex-end}
+
+  .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .card dl{margin:0;display:grid;gap:16px}
+  .card dt{font-weight:700;font-size:14px;color:var(--brand)}
+  .card dd{margin:2px 0 0;color:var(--muted)}
+  .card dd a{text-decoration:none}
+  .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:320px;background:#dfe9ec}
+  .map iframe{width:100%;height:100%;min-height:320px;border:0}
+
+  footer{background:#0b2b36;color:#b9cdd4;padding:36px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* Floating WhatsApp button for phones */
+  .fab{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20}
+
+  @media (max-width:900px){
+    .links{display:none}
+    .hero .wrap,.about .wrap,.booking,.contact{grid-template-columns:1fr}
+    .hero-art{max-width:260px}
+    .facts .grid{grid-template-columns:1fr}
+    .booking{padding:32px}
+    .booking .cta{justify-content:flex-start}
+    .fab{display:grid}
+    .nav .btn-primary{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo" role="note">Tasarım taslağıdır: Jaber Abdulrazaq Mohammed tarafından VetPlus için örnek olarak hazırlanmıştır, kliniğin resmi sitesi değildir.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="VetPlus ana sayfa">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#014256"/><g fill="#fff"><ellipse cx="32" cy="40" rx="11" ry="9"/><circle cx="19" cy="27" r="5"/><circle cx="27" cy="19" r="5"/><circle cx="37" cy="19" r="5"/><circle cx="45" cy="27" r="5"/></g></svg>
+      <b>Vet<span>Plus</span></b>
+    </a>
+    <nav class="links" aria-label="Ana menü">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#ekip">Ekibimiz</a>
+      <a href="#makaleler">Makaleler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="tel:+902647771266">📞 0264 777 12 66</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">2015'ten beri Serdivan'da</span>
+        <h1>Dostlarınızın sağlığı için tek çatı altında tam donanımlı klinik</h1>
+        <p>Muayene, cerrahi, laboratuvar, dijital röntgen, ultrason ve yoğun bakım. Acil durumlarda mesai saatleri dışında da yanınızdayız.</p>
+        <div class="cta">
+          <a class="btn btn-wa" href="https://wa.me/905326582354?text=Merhaba%2C%20VetPlus%27tan%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan Randevu</a>
+          <a class="btn btn-ghost" href="tel:+902647771266">Hemen Ara</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob"></div>
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="92" fill="rgba(255,255,255,.12)"/>
+          <path d="M100 50c-6 0-11 5-11 11v28H61c-6 0-11 5-11 11s5 11 11 11h28v28c0 6 5 11 11 11s11-5 11-11v-28h28c6 0 11-5 11-11s-5-11-11-11h-28V61c0-6-5-11-11-11z" fill="#fff"/>
+          <g fill="#f2a33a"><ellipse cx="150" cy="150" rx="13" ry="11"/><circle cx="134" cy="134" r="6"/><circle cx="145" cy="125" r="6"/><circle cx="158" cy="125" r="6"/><circle cx="168" cy="135" r="6"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap facts">
+    <div class="grid">
+      <div class="fact"><div class="ico">📍</div><div><b>Adres</b><span>İstiklal Mah., Muhsin Yazıcıoğlu Blv. 43/C, Serdivan / Sakarya</span></div></div>
+      <div class="fact"><div class="ico">📞</div><div><b>Telefon</b><a href="tel:+902647771266">0264 777 12 66</a><br><a href="tel:+905326582354">0532 658 23 54</a></div></div>
+      <div class="fact"><div class="ico">🚑</div><div><b>Eve servis &amp; ambulans</b><span>Acil durumlarda mesai dışında da ulaşabilirsiniz.</span></div></div>
+    </div>
+  </div>
+
+  <section id="hizmetler">
+    <div class="wrap">
+      <div class="head">
+        <small>Ünitelerimiz</small>
+        <h2>İhtiyaç duyduğunuz her şey tek klinikte</h2>
+        <p>Teşhisten ameliyata, yatılı tedaviden bakıma kadar tüm hizmetler aynı çatı altında.</p>
+      </div>
+      <div class="services">
+        <article class="svc"><div class="ico">🩺</div><h3>Dahiliye</h3><p>Genel muayene, check-up ve iç hastalıkları tanı ve tedavisi.</p></article>
+        <article class="svc"><div class="ico">🔬</div><h3>Cerrahi</h3><p>Kapalı devre gaz anestezi cihazıyla güvenli operasyonlar.</p></article>
+        <article class="svc"><div class="ico">🧪</div><h3>Laboratuvar</h3><p>Kan ve biyokimya testleriyle hızlı sonuç.</p></article>
+        <article class="svc"><div class="ico">🩻</div><h3>Radyoloji</h3><p>Dijital röntgen (CR) ile net görüntüleme.</p></article>
+        <article class="svc"><div class="ico">📡</div><h3>Ultrason</h3><p>Ultrasonografik görüntüleme ile hızlı teşhis.</p></article>
+        <article class="svc"><div class="ico">❤️</div><h3>EKG</h3><p>Elektrokardiyografi ile kalp sağlığı takibi.</p></article>
+        <article class="svc"><div class="ico">🏥</div><h3>Yoğun Bakım &amp; Yatılı Tedavi</h3><p>Ameliyat sonrası ve kritik durumlarda yakın takip.</p></article>
+        <article class="svc"><div class="ico">🦷</div><h3>Ağız ve Diş Sağlığı</h3><p>Diş taşı temizliği ve ağız bakımı.</p></article>
+        <article class="svc"><div class="ico">🐾</div><h3>Jinekoloji</h3><p>Doğum, kısırlaştırma ve üreme sağlığı.</p></article>
+        <article class="svc"><div class="ico">✂️</div><h3>Pet Kuaför &amp; Petshop</h3><p>Bakım, tıraş ve ihtiyaç ürünleri aynı yerde.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="hakkimizda">
+    <div class="wrap">
+      <div>
+        <div class="head" style="margin-bottom:0">
+          <small>VetPlus Kimdir?</small>
+          <h2>Güncel teknoloji, deneyimli hekimler</h2>
+          <p>VetPlus Evcil Hayvan Kliniği 2015 yılında Serdivan'da kuruldu. Sürekli yenilenen teknolojisi ve uyum içinde çalışan hekim kadrosuyla dostlarınıza tüm hizmetleri tek çatı altında sunar.</p>
+        </div>
+        <ul class="checks">
+          <li>Görüntülü tanı ünitesi: dijital röntgen, ultrason, EKG</li>
+          <li>Yoğun bakım ünitesi olan operasyon bölümü</li>
+          <li>Yatılı tedavi, eve servis ve ambulans hizmeti</li>
+        </ul>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2015</b><span>Kuruluş yılı</span></div>
+        <div class="stat"><b>10+</b><span>Uzmanlık ünitesi</span></div>
+        <div class="stat"><b>Acil</b><span>Mesai dışında da destek</span></div>
+        <div class="stat"><b>Tek çatı</b><span>Klinik, kuaför, petshop</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ekip">
+    <div class="wrap">
+      <div class="head"><small>Ekibimiz</small><h2>Hekimlerimiz</h2></div>
+      <div class="team">
+        <div class="vet"><div class="avatar">RD</div><div><b>Vet. Hek. Reşat Atalay Doğan</b><span>Veteriner Hekim</span></div></div>
+        <div class="vet"><div class="avatar">SD</div><div><b>Vet. Hek. Selman Bahadır Doğan</b><span>Veteriner Hekim</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="makaleler" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><small>Makaleler</small><h2>Dostunuz için faydalı bilgiler</h2></div>
+      <div class="articles">
+        <article class="art"><div class="band"></div><div><h3>Kedi ve Köpeklerde Aşılamanın Önemi</h3><p>Yavru dönemden itibaren doğru aşı takvimi neden hayati?</p></div></article>
+        <article class="art"><div class="band"></div><div><h3>Kedi ve Köpeklerde Check-Up</h3><p>Düzenli kontrollerle hastalıkları erken yakalayın.</p></div></article>
+        <article class="art"><div class="band"></div><div><h3>Köpeklerde Tüy Bakımı</h3><p>Sık yıkamanın deri sağlığına etkileri ve doğru bakım.</p></div></article>
+        <article class="art"><div class="band"></div><div><h3>Kedi-Köpek Beslenmesi</h3><p>Kulaktan dolma değil, bilinçli beslenme önerileri.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="booking">
+        <div>
+          <h2>Randevunuzu 1 dakikada alın</h2>
+          <p>WhatsApp'tan yazın veya arayın, size en uygun saati birlikte belirleyelim.</p>
+        </div>
+        <div class="cta">
+          <a class="btn btn-wa" href="https://wa.me/905326582354?text=Merhaba%2C%20VetPlus%27tan%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+902647771266">Ara</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><small>İletişim</small><h2>Bize ulaşın</h2></div>
+      <div class="contact">
+        <div class="card">
+          <dl>
+            <div><dt>Adres</dt><dd>İstiklal Mahallesi, Muhsin Yazıcıoğlu Blv. 43/C, 54050 Serdivan / Sakarya</dd></div>
+            <div><dt>Telefon</dt><dd><a href="tel:+902647771266">0264 777 12 66</a> · <a href="tel:+905326582354">0532 658 23 54</a></dd></div>
+            <div><dt>E-posta</dt><dd><a href="mailto:bilgi@vetplus.com.tr">bilgi@vetplus.com.tr</a></dd></div>
+            <div><dt>Yol tarifi</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=40.7676818,30.3773062" target="_blank" rel="noopener">Google Haritalar'da aç →</a></dd></div>
+          </dl>
+        </div>
+        <div class="map">
+          <iframe title="VetPlus konumu" loading="lazy" referrerpolicy="no-referrer"
+            src="https://maps.google.com/maps?q=40.7676818,30.3773062&amp;z=16&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 VetPlus Veteriner Kliniği · Serdivan / Sakarya</span>
+    <span>Tasarım taslağı · Jaber Abdulrazaq Mohammed</span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/905326582354?text=Merhaba%2C%20VetPlus%27tan%20randevu%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+</body>
+</html>
